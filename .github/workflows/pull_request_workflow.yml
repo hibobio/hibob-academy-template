@@ -50,6 +50,8 @@ jobs:
 
       - name: gradle build
         env:
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD }}
+          ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER }}
           DB_URL: ${{ secrets.DB_URL }}
         run: ./gradlew --no-daemon --console=plain build
 
