@@ -4,18 +4,14 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 plugins {
 	kotlin("jvm") version "1.9.25"
 	kotlin("plugin.spring") version "1.9.25"
-	id("org.springframework.boot") version "3.3.3"
-	id("io.spring.dependency-management") version "1.1.6"
+	id("com.hibob.plugins.dependency-management")
+	id("org.springframework.boot") version "3.5.16"
 }
 
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
 	}
-}
-
-repositories {
-	mavenCentral()
 }
 
 dependencies {
@@ -26,13 +22,13 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-logging")
 
 	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
-	implementation("com.google.guava:guava:33.3.0-jre")
-	implementation("org.apache.commons:commons-lang3:3.16.0")
-	implementation("org.apache.httpcomponents:httpclient:4.5.14")
+	implementation("com.google.guava:guava")
+	implementation("org.apache.commons:commons-lang3")
+	implementation("org.apache.httpcomponents:httpclient")
 	implementation("org.flywaydb:flyway-core")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
-	implementation("org.jooq:jooq:3.16.9")
+	implementation("org.jooq:jooq")
 	implementation("org.slf4j:slf4j-api")
 
 	implementation("org.postgresql:postgresql")
@@ -40,13 +36,16 @@ dependencies {
 	testImplementation("org.junit.jupiter:junit-jupiter")
 	testImplementation("org.junit.jupiter:junit-jupiter-params")
 	testImplementation("org.hamcrest:hamcrest-library")
-	testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")
+	testImplementation("org.mockito.kotlin:mockito-kotlin")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
 }
 
 
 tasks {
+	named("check") {
+		dependsOn("checkVersionPolicy")
+	}
 	withType<Test> {
 		useJUnitPlatform()
 		testLogging {
